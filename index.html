@@ -180,8 +180,14 @@
         <div class="txt"><span class="titulo">Modo oscuro</span><small>Descansa la vista en la noche</small></div>
         <label class="interruptor"><input type="checkbox" id="chkOscuro"><span class="pista"></span></label>
       </div>
-      <div class="filaAjuste filaColores">
-        <div class="txt"><span class="titulo">Color del tema</span><small>18 combinaciones para elegir</small></div>
+      <div class="filaAjuste" id="filaTema">
+        <div class="txt"><span class="titulo">Color del tema</span><small id="nombreTemaActual">Morado</small></div>
+        <button class="selectorTema" id="btnAbrirTemas" type="button" aria-expanded="false">
+          <span class="muestraActual" id="muestraActual"></span>
+          <span class="flechaTema">▾</span>
+        </button>
+      </div>
+      <div class="paletaTemas" id="paletaTemas">
         <div class="muestras" id="muestrasColor"></div>
       </div>
       <div class="filaAjuste">
@@ -207,7 +213,7 @@
         <button class="btnPeligro" id="btnSalir" type="button">🚪 Salir</button>
       </div>
     </div>
-    <div class="versionApp">Tribu · versión 14 · <span id="modoAlmacen">…</span></div>
+    <div class="versionApp">Tribu · versión 16 · <span id="modoAlmacen">…</span></div>
   </div>
 </section>
 

@@ -1,6 +1,6 @@
 // ══════════════ TRIBU 💜 — Service Worker v3 ══════════════
 // Cachea el cascarón de la app y muestra notificaciones push.
-const VERSION = 'tribu-v14';
+const VERSION = 'tribu-v16';
 const ARCHIVOS = [
   './',
   './index.html',

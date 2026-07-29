@@ -275,7 +275,7 @@ app.post('/api/logout', (req, res) => {
 //     si los datos se están guardando de forma permanente ---
 app.get('/api/estado', (req, res) => {
   res.json({
-    version: 14,
+    version: 16,
     almacenamiento: modoAlmacen,
     permanente: modoAlmacen === 'mysql',
     mensaje: modoAlmacen === 'mysql'
@@ -601,7 +601,7 @@ server.listen(PORT, '0.0.0.0', () => {
   const ip = obtenerIPLocal();
   const url = `http://${ip}:${PORT}`;
   console.log('\n════════════════════════════════════════════');
-  console.log('   💜  TRIBU v14 — Red social  💜');
+  console.log('   💜  TRIBU v16 — Red social  💜');
   console.log('   Login · Chat · Privados · Publicaciones · Amigos');
   console.log('════════════════════════════════════════════');
   console.log(`\n  En esta computadora:  http://localhost:${PORT}`);

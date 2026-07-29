@@ -57,6 +57,8 @@ function aplicarTema(nombre){
   document.querySelector('meta[name=theme-color]').content = t.primario;
   config.tema = nombre; guardarConfig();
   document.querySelectorAll('.muestra').forEach(m => m.classList.toggle('activa', m.dataset.tema === nombre));
+  const etiqueta = document.getElementById('nombreTemaActual');
+  if (etiqueta) etiqueta.textContent = t.nombre || nombre;
 }
 function aplicarFuente(clave){
   document.documentElement.style.setProperty('--fuente', FUENTES[clave] || FUENTES.normal);
@@ -74,7 +76,7 @@ for (const nombre of Object.keys(TEMAS)) {
   b.title = TEMAS[nombre].nombre;
   b.setAttribute('aria-label', 'Tema ' + TEMAS[nombre].nombre);
   b.style.background = `linear-gradient(135deg, ${TEMAS[nombre].primario}, ${TEMAS[nombre].claro})`;
-  b.onclick = () => aplicarTema(nombre);
+  b.onclick = () => { aplicarTema(nombre); cerrarPaleta(); };
   $('#muestrasColor').appendChild(b);
 }
 aplicarTema(config.tema || 'morado');
@@ -1401,3 +1403,29 @@ cerrarCapaAbierta = function(){
   setTimeout(cerrar, 4000);
 })();
 
+
+/* ═══════════ Paleta de temas desplegable ═══════════ */
+function abrirPaleta(){
+  $('#paletaTemas').classList.add('abierta');
+  $('#btnAbrirTemas').classList.add('abierto');
+  $('#btnAbrirTemas').setAttribute('aria-expanded', 'true');
+}
+function cerrarPaleta(){
+  $('#paletaTemas').classList.remove('abierta');
+  $('#btnAbrirTemas').classList.remove('abierto');
+  $('#btnAbrirTemas').setAttribute('aria-expanded', 'false');
+}
+function alternarPaleta(){
+  $('#paletaTemas').classList.contains('abierta') ? cerrarPaleta() : abrirPaleta();
+}
+$('#btnAbrirTemas').onclick = alternarPaleta;
+// Tocar toda la fila también la abre (área más grande, más fácil en el celular)
+$('#filaTema').onclick = e => { if (!e.target.closest('.selectorTema')) alternarPaleta(); };
+$('#filaTema').style.cursor = 'pointer';
+
+// El botón atrás cierra la paleta antes que cualquier otra cosa
+const cerrarCapaPrevia = cerrarCapaAbierta;
+cerrarCapaAbierta = function(){
+  if ($('#paletaTemas').classList.contains('abierta')) { cerrarPaleta(); return true; }
+  return cerrarCapaPrevia();
+};
