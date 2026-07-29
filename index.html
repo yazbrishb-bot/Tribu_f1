@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5, viewport-fit=cover, interactive-widget=resizes-content">
+<title>Tribu 💜</title>
+<meta name="theme-color" content="#7C3AED">
+<link rel="manifest" href="/manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+
+<!-- ═══════ Animación de entrada ═══════ -->
+<div id="splash">
+  <div class="splashAnillo"></div>
+  <img src="icon-192.png" alt="Tribu" class="splashLogo">
+  <div class="splashNombre">Tribu</div>
+  <div class="splashLema">Tu red social</div>
+  <div class="splashPuntos"><i></i><i></i><i></i></div>
+</div>
+
+<!-- ═══════ Pantalla de acceso ═══════ -->
+<div id="pantallaAcceso">
+  <div class="tarjetaAcceso">
+    <div class="logoGrande"><img src="icon-192.png" alt="Tribu"></div>
+    <h1>Tribu</h1>
+    <p class="lema">Tu red social · chat, publicaciones y amigos</p>
+    <div class="pestanasAcceso">
+      <button id="pesLogin" class="activa" type="button">Iniciar sesión</button>
+      <button id="pesRegistro" type="button">Registrarse</button>
+    </div>
+    <div class="campo" id="campoNombre" style="display:none">
+      <label>Tu nombre (como te verán los demás)</label>
+      <input id="accNombre" type="text" maxlength="25" placeholder="Ej. María" autocomplete="name">
+    </div>
+    <div class="campo">
+      <label>Usuario</label>
+      <input id="accUsuario" type="text" maxlength="20" placeholder="Ej. yaz123" autocomplete="username" autocapitalize="off">
+    </div>
+    <div class="campo" id="campoContrasena">
+      <label>Contraseña</label>
+      <input id="accContrasena" type="password" maxlength="50" placeholder="••••••" autocomplete="current-password">
+    </div>
+    <div class="campo" id="campoPregunta" style="display:none">
+      <label>Pregunta de seguridad (para recuperar tu contraseña)</label>
+      <select id="accPregunta">
+        <option>¿Cómo se llama tu mascota?</option>
+        <option>¿Cuál es tu comida favorita?</option>
+        <option>¿En qué ciudad naciste?</option>
+        <option>¿Cuál es el nombre de tu mejor amig@?</option>
+        <option>¿Cuál es tu película favorita?</option>
+      </select>
+    </div>
+    <div class="campo" id="campoRespuesta" style="display:none">
+      <label>Tu respuesta secreta</label>
+      <input id="accRespuesta" type="text" maxlength="60" placeholder="Ej. Firulais">
+    </div>
+    <div id="zonaRecuperar" style="display:none">
+      <div class="campo" id="campoPregRec" style="display:none">
+        <label>Tu pregunta de seguridad</label>
+        <div class="pregRec" id="textoPregRec"></div>
+      </div>
+      <div class="campo" id="campoRespRec" style="display:none">
+        <label>Respuesta secreta</label>
+        <input id="recRespuesta" type="text" maxlength="60" placeholder="Tu respuesta">
+      </div>
+      <div class="campo" id="campoNuevaRec" style="display:none">
+        <label>Nueva contraseña</label>
+        <input id="recNueva" type="password" maxlength="50" placeholder="••••••" autocomplete="new-password">
+      </div>
+    </div>
+    <div id="errorAcceso"></div>
+    <button id="btnAcceso" type="button">Entrar 💜</button>
+    <button id="lnkOlvido" class="enlaceAcceso" type="button">¿Olvidaste tu contraseña?</button>
+  </div>
+</div>
+
+<!-- ═══════ Encabezado ═══════ -->
+<header>
+  <div class="logoMini"><img src="icon-192.png" alt="Tribu"></div>
+  <div class="infoHeader">
+    <h2>Tribu</h2>
+    <small id="estadoLinea">Conectando…</small>
+  </div>
+  <button id="btnAjustes" type="button" title="Mi perfil">⚙️</button>
+</header>
+
+<!-- ═══════ VISTA: CHAT ═══════ -->
+<section class="vista activa" id="vistaChat">
+  <div id="zonaMensajes"></div>
+  <div id="escribiendo"></div>
+  <div id="previaImagen">
+    <img id="imgPrevia" alt="Vista previa">
+    <span id="txtPrevia">Imagen lista · presiona enviar</span>
+    <button id="btnQuitarImagen" type="button" title="Quitar">✕</button>
+  </div>
+  <div id="panelExtra">
+    <div class="pestanas">
+      <button id="pesEmojis" class="activa" type="button">😊 Emojis</button>
+      <button id="pesStickers" type="button">💜 Stickers</button>
+    </div>
+    <div class="rejilla" id="rejillaEmojis"></div>
+    <div class="rejilla" id="rejillaStickers"></div>
+  </div>
+  <div id="barra">
+    <button class="btnRedondo" id="btnEmoji" type="button" title="Emojis y stickers">😊</button>
+    <button class="btnRedondo" id="btnImagen" type="button" title="Imagen o GIF">🖼️</button>
+    <input type="file" id="archivoImagen" accept="image/*" hidden>
+    <textarea id="entrada" rows="1"></textarea>
+    <button class="btnRedondo" id="btnEnviar" type="button" title="Enviar">➤</button>
+  </div>
+</section>
+
+<!-- ═══════ VISTA: PUBLICACIONES ═══════ -->
+<section class="vista" id="vistaFeed">
+  <div class="contenido">
+    <div class="compositor">
+      <div class="filaComp">
+        <div class="avatar" id="avatarComp"></div>
+        <textarea id="textoPost" rows="2" placeholder="¿Qué estás pensando?"></textarea>
+      </div>
+      <div id="previaPost">
+        <img id="imgPost" alt="Foto de la publicación">
+        <button id="quitarPost" type="button">✕</button>
+      </div>
+      <div class="accionesComp">
+        <div class="izq">
+          <button class="btnComp" id="btnFotoPost" type="button" title="Agregar foto">🖼️</button>
+          <input type="file" id="archivoPost" accept="image/*" hidden>
+        </div>
+        <button id="btnPublicar" type="button">Publicar</button>
+      </div>
+    </div>
+    <div id="listaPosts"></div>
+  </div>
+</section>
+
+<!-- ═══════ VISTA: AMIGOS ═══════ -->
+<section class="vista" id="vistaAmigos">
+  <div class="contenido">
+    <div class="seccion">
+      <h4>Buscar personas</h4>
+      <div class="buscador">
+        <input id="buscarPersona" type="text" placeholder="Busca por nombre o usuario…" autocomplete="off">
+      </div>
+      <div id="resultadosBusqueda" style="margin-top:10px"></div>
+    </div>
+    <div class="seccion" id="secSolicitudes" style="display:none">
+      <h4>Solicitudes de amistad</h4>
+      <div id="listaSolicitudes"></div>
+    </div>
+    <div class="seccion">
+      <h4>Personas en Tribu <span id="totalPersonas" class="contadorPersonas"></span></h4>
+      <div id="listaPersonas"><div class="vacio">Cargando personas registradas…</div></div>
+    </div>
+    <div class="seccion">
+      <h4>Mis amigos</h4>
+      <div id="listaAmigos"><div class="vacio">Aún no tienes amigos agregados.<br>¡Busca a alguien arriba! 💜</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ VISTA: PERFIL ═══════ -->
+<section class="vista" id="vistaPerfil">
+  <div class="contenido">
+    <div class="avatar grande" id="avatarPerfil"></div>
+    <h3 id="perfilNombre"></h3>
+    <div class="arroba" id="perfilUsuario"></div>
+    <div class="botonesPerfil">
+      <button id="btnCambiarFoto" type="button">📷 Cambiar foto</button>
+      <button id="btnEditarNombre" type="button">✏️ Editar nombre</button>
+    </div>
+    <input type="file" id="archivoFoto" accept="image/*" hidden>
+
+    <div class="tarjetaOpciones">
+      <div class="filaAjuste">
+        <div class="txt"><span class="titulo">Modo oscuro</span><small>Descansa la vista en la noche</small></div>
+        <label class="interruptor"><input type="checkbox" id="chkOscuro"><span class="pista"></span></label>
+      </div>
+      <div class="filaAjuste filaColores">
+        <div class="txt"><span class="titulo">Color del tema</span><small>18 combinaciones para elegir</small></div>
+        <div class="muestras" id="muestrasColor"></div>
+      </div>
+      <div class="filaAjuste">
+        <div class="txt"><span class="titulo">Estilo de letra</span></div>
+        <select id="selFuente">
+          <option value="normal">Normal</option>
+          <option value="clasica">Clásica</option>
+          <option value="redondeada">Redondeada</option>
+          <option value="maquina">Máquina</option>
+          <option value="elegante">Elegante</option>
+        </select>
+      </div>
+      <div class="filaAjuste">
+        <div class="txt"><span class="titulo">Notificaciones</span><small id="estadoPush">Revisando…</small></div>
+        <button class="btnMini primario" id="btnPush" type="button">Activar</button>
+      </div>
+      <div class="filaAjuste">
+        <div class="txt"><span class="titulo">Borrar mensajes antiguos</span><small>Vacía el chat para todos</small></div>
+        <button class="btnPeligro" id="btnVaciar" type="button">🗑️ Vaciar</button>
+      </div>
+      <div class="filaAjuste">
+        <div class="txt"><span class="titulo">Cerrar sesión</span><small>Salir de tu cuenta</small></div>
+        <button class="btnPeligro" id="btnSalir" type="button">🚪 Salir</button>
+      </div>
+    </div>
+    <div class="versionApp">Tribu · versión 14 · <span id="modoAlmacen">…</span></div>
+  </div>
+</section>
+
+<!-- ═══════ VISTA: PERFIL DE OTRA PERSONA ═══════ -->
+<section class="vista" id="vistaPersona">
+  <div class="subCabecera">
+    <button class="btnAtras" id="atrasPersona" type="button">←</button>
+    <span id="tituloPersona">Perfil</span>
+  </div>
+  <div class="contenido">
+    <div class="avatar grande" id="avatarPersona"></div>
+    <h3 id="personaNombre"></h3>
+    <div class="arroba" id="personaUsuario"></div>
+    <div class="accionesPersona" id="accionesPersona"></div>
+
+    <div class="pestanasPersona">
+      <button id="pesPubs" class="activa" type="button">📰 Publicaciones</button>
+      <button id="pesFotos" type="button">🖼️ Fotos</button>
+    </div>
+    <div id="pubsPersona" class="bloquePersona"></div>
+    <div id="fotosPersona" class="bloquePersona galeria" style="display:none"></div>
+  </div>
+</section>
+
+<!-- ═══════ VISTA: CHAT PRIVADO ═══════ -->
+<section class="vista" id="vistaPrivado">
+  <div class="subCabecera">
+    <button class="btnAtras" id="atrasPrivado" type="button">←</button>
+    <div class="avatar chico" id="avatarPrivado"></div>
+    <span id="tituloPrivado"></span>
+  </div>
+  <div id="zonaPrivado"></div>
+  <div id="previaImagenPriv">
+    <img id="imgPreviaPriv" alt="Vista previa">
+    <span>Listo · presiona enviar</span>
+    <button id="btnQuitarImagenPriv" type="button" title="Quitar">✕</button>
+  </div>
+  <div id="panelExtraPriv" class="panelEmojis">
+    <div class="pestanas">
+      <button id="pesEmojisPriv" class="activa" type="button">😊 Emojis</button>
+      <button id="pesStickersPriv" type="button">💜 Stickers</button>
+    </div>
+    <div class="rejilla rejEmojis" id="rejillaEmojisPriv"></div>
+    <div class="rejilla rejStickers" id="rejillaStickersPriv" style="display:none"></div>
+  </div>
+  <div id="barraPriv">
+    <button class="btnRedondo" id="btnEmojiPriv" type="button" title="Emojis y stickers">😊</button>
+    <button class="btnRedondo" id="btnImagenPriv" type="button" title="Imagen o GIF">🖼️</button>
+    <input type="file" id="archivoImagenPriv" accept="image/*" hidden>
+    <textarea id="entradaPriv" rows="1"></textarea>
+    <button class="btnRedondo" id="btnEnviarPriv" type="button" title="Enviar">➤</button>
+  </div>
+</section>
+
+<!-- ═══════ Navegación inferior ═══════ -->
+<nav>
+  <button id="navChat" class="activa" type="button" data-vista="vistaChat">
+    <span class="icono">💬</span>Chat<span class="globo" id="globoChat"></span>
+  </button>
+  <button id="navFeed" type="button" data-vista="vistaFeed">
+    <span class="icono">📰</span>Publicaciones
+  </button>
+  <button id="navAmigos" type="button" data-vista="vistaAmigos">
+    <span class="icono">👥</span>Amigos<span class="globo" id="globoAmigos"></span>
+  </button>
+  <button id="navPerfil" type="button" data-vista="vistaPerfil">
+    <span class="icono">👤</span>Perfil
+  </button>
+</nav>
+
+<!-- ═══════ Pantalla de llamada (WebRTC P2P) ═══════ -->
+<div id="pantallaLlamada">
+  <video id="videoRemoto" autoplay playsinline></video>
+  <video id="videoLocal" autoplay playsinline muted></video>
+  <div class="infoLlamada">
+    <div class="avatar grande" id="avatarLlamada"></div>
+    <h3 id="nombreLlamada"></h3>
+    <div id="estadoLlamada">Llamando…</div>
+  </div>
+  <div class="controlesLlamada">
+    <button class="btnLlamada" id="btnMic" type="button" title="Silenciar">🎤</button>
+    <button class="btnLlamada" id="btnCam" type="button" title="Cámara">📹</button>
+    <button class="btnLlamada colgar" id="btnColgar" type="button" title="Colgar">📵</button>
+  </div>
+  <div class="controlesLlamada entrante" id="controlesEntrante">
+    <button class="btnLlamada rechazar" id="btnRechazar" type="button" title="Rechazar">✕</button>
+    <button class="btnLlamada contestar" id="btnContestar" type="button" title="Contestar">📞</button>
+  </div>
+</div>
+
+<!-- Menú para borrar un mensaje propio -->
+<div id="menuMsj"><button id="btnBorrarMsj" type="button">🗑️ Eliminar mensaje</button></div>
+<!-- Visor de imagen -->
+<div id="visor"><img id="imgVisor" alt="Imagen"></div>
+<!-- Aviso flotante -->
+<div id="avisoAmistad"></div>
+
+<script src="/socket.io/socket.io.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

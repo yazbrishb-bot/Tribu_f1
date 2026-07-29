@@ -1,0 +1,682 @@
+/* ══════════════ TRIBU 💜 — Estilos v3 ══════════════ */
+:root{
+  --primario:#7C3AED; --primario-osc:#5B21B6; --primario-claro:#C4B5FD;
+  --fondo:#F3EDFB; --panel:#FFFFFF; --texto:#2A2140; --texto-suave:#7A6F95;
+  --burbuja-otro:#FFFFFF; --borde:#E5DCF5;
+  --fuente:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+}
+body[data-oscuro]{
+  --fondo:#141021; --panel:#1E1730; --texto:#EFE9FB; --texto-suave:#A99CC9;
+  --burbuja-otro:#2A2144; --borde:#352A55;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{height:100%}
+body{
+  /* Alto real de la pantalla, en orden de respaldo:
+     1) 100vh  → navegadores viejos
+     2) --vh   → respaldo calculado por JavaScript
+     3) 100dvh → moderno: se ajusta solo cuando la barra del
+        navegador aparece o desaparece al hacer scroll        */
+  height:100vh;
+  height:calc(var(--vh, 1vh) * 100);
+  height:100dvh;
+}
+body{
+  font-family:var(--fuente);background:var(--fondo);color:var(--texto);
+  display:flex;flex-direction:column;overflow:hidden;transition:background .3s,color .3s;
+}
+button{font-family:inherit}
+input,textarea,select{font-family:inherit}
+
+/* ═══════ Pantalla de acceso (login/registro) ═══════ */
+#pantallaAcceso{
+  position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(160deg,var(--primario-osc),var(--primario) 55%,var(--primario-claro));
+  padding:24px;overflow-y:auto;
+}
+.tarjetaAcceso{
+  background:var(--panel);border-radius:26px;padding:30px 26px;width:100%;max-width:390px;
+  text-align:center;box-shadow:0 24px 60px rgba(30,10,70,.35);
+}
+.logoGrande{
+  width:82px;height:82px;border-radius:24px;margin:0 auto 12px;display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(135deg,var(--primario),var(--primario-claro));font-size:42px;
+  box-shadow:0 10px 24px rgba(124,58,237,.4);
+}
+.tarjetaAcceso h1{font-size:32px;letter-spacing:.5px;background:linear-gradient(90deg,var(--primario-osc),var(--primario));
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.tarjetaAcceso .lema{color:var(--texto-suave);font-size:13.5px;margin:4px 0 18px}
+.pestanasAcceso{display:flex;background:var(--fondo);border-radius:14px;padding:4px;margin-bottom:18px}
+.pestanasAcceso button{flex:1;padding:10px;border:none;background:none;border-radius:11px;font-size:15px;
+  font-weight:700;color:var(--texto-suave);cursor:pointer;transition:.2s}
+.pestanasAcceso button.activa{background:var(--primario);color:#fff;box-shadow:0 4px 12px rgba(124,58,237,.35)}
+.campo{text-align:left;margin-bottom:12px}
+.campo label{display:block;font-size:12.5px;font-weight:700;color:var(--texto-suave);margin-bottom:5px;padding-left:4px}
+.campo input{
+  width:100%;padding:13px 15px;border:2px solid var(--borde);border-radius:13px;font-size:16px;
+  background:var(--fondo);color:var(--texto);outline:none;
+}
+.campo input:focus{border-color:var(--primario)}
+#errorAcceso{color:#E5484D;font-size:13.5px;min-height:18px;margin-bottom:8px;font-weight:600}
+#btnAcceso{
+  width:100%;padding:15px;border:none;border-radius:14px;font-size:17px;font-weight:700;cursor:pointer;
+  color:#fff;background:linear-gradient(90deg,var(--primario-osc),var(--primario));
+  box-shadow:0 8px 20px rgba(124,58,237,.35);
+}
+#btnAcceso:active{transform:scale(.97)}
+#btnAcceso:disabled{opacity:.6}
+
+/* ═══════ Encabezado ═══════ */
+header{
+  background:linear-gradient(90deg,var(--primario-osc),var(--primario) 70%,var(--primario-claro));
+  color:#fff;padding:calc(env(safe-area-inset-top) + 10px) 14px 10px;
+  display:flex;align-items:center;gap:11px;flex-shrink:0;box-shadow:0 3px 14px rgba(60,20,130,.3);
+}
+.logoMini{width:40px;height:40px;border-radius:12px;background:rgba(255,255,255,.2);
+  display:flex;align-items:center;justify-content:center;font-size:21px}
+.infoHeader{flex:1;min-width:0}
+.infoHeader h2{font-size:18px;letter-spacing:.4px}
+.infoHeader small{font-size:11.5px;opacity:.85;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#btnAjustes{background:rgba(255,255,255,.18);border:none;color:#fff;width:38px;height:38px;border-radius:12px;
+  font-size:19px;cursor:pointer}
+
+/* ═══════ Avatares ═══════ */
+.avatar{width:36px;height:36px;border-radius:50%;flex-shrink:0;object-fit:cover;
+  background:linear-gradient(135deg,var(--primario),var(--primario-claro));
+  color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px;overflow:hidden}
+.avatar img{width:100%;height:100%;object-fit:cover}
+.avatar.chico{width:28px;height:28px;font-size:12px}
+.avatar.grande{width:96px;height:96px;font-size:38px;border:4px solid var(--primario-claro)}
+
+/* ═══════ Vistas y navegación inferior ═══════ */
+.vista{flex:1;display:none;flex-direction:column;overflow:hidden;min-height:0}
+.vista.activa{display:flex}
+nav{
+  display:flex;background:var(--panel);border-top:1px solid var(--borde);flex-shrink:0;
+  padding-bottom:env(safe-area-inset-bottom);
+}
+nav button{
+  flex:1;padding:9px 4px 8px;border:none;background:none;cursor:pointer;color:var(--texto-suave);
+  font-size:11px;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:2px;position:relative;
+}
+nav button .icono{font-size:22px}
+nav button.activa{color:var(--primario)}
+.globo{position:absolute;top:4px;right:22%;background:#E5484D;color:#fff;font-size:10px;font-weight:800;
+  min-width:17px;height:17px;border-radius:9px;display:none;align-items:center;justify-content:center;padding:0 4px}
+.globo.visible{display:flex}
+
+/* ═══════ CHAT ═══════ */
+#zonaMensajes{
+  flex:1;overflow-y:auto;padding:14px 12px 8px;display:flex;flex-direction:column;gap:6px;
+  background-image:radial-gradient(circle at 1px 1px, color-mix(in srgb, var(--primario) 18%, transparent) 1.5px, transparent 0);
+  background-size:26px 26px;
+}
+.separadorFecha{align-self:center;background:var(--panel);color:var(--texto-suave);font-size:12px;
+  padding:5px 14px;border-radius:20px;margin:8px 0;border:1px solid var(--borde)}
+.aviso{align-self:center;font-size:12.5px;color:var(--texto-suave);background:var(--panel);
+  border:1px dashed var(--borde);padding:5px 14px;border-radius:20px;margin:4px 0;text-align:center}
+.filaMsj{display:flex;gap:7px;align-items:flex-end;max-width:85%}
+.filaMsj.mia{align-self:flex-end;flex-direction:row-reverse}
+.filaMsj.otra{align-self:flex-start}
+.msj{padding:9px 13px;border-radius:18px;font-size:15.5px;line-height:1.45;
+  word-wrap:break-word;animation:aparecer .18s ease;user-select:none;min-width:0}
+@keyframes aparecer{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.msj{animation:none}}
+.filaMsj.mia .msj{color:#fff;border-bottom-right-radius:6px;
+  background:linear-gradient(135deg,var(--primario),var(--primario-osc))}
+.filaMsj.otra .msj{background:var(--burbuja-otro);border:1px solid var(--borde);border-bottom-left-radius:6px}
+.msj .nombre{font-size:12.5px;font-weight:700;color:var(--primario);margin-bottom:2px}
+.filaMsj.mia .nombre{display:none}
+.msj .hora{font-size:10.5px;opacity:.65;text-align:right;margin-top:3px}
+.msj img{max-width:100%;border-radius:12px;display:block;margin-bottom:4px;cursor:pointer}
+.msj a{color:inherit;text-decoration:underline;word-break:break-all}
+.filaMsj.otra .msj a{color:var(--primario)}
+.msj.esSticker{background:none !important;border:none !important;padding:2px 6px}
+.msj.esSticker .cuerpoSticker{font-size:74px;line-height:1}
+.msj.esSticker .hora{color:var(--texto-suave);opacity:1}
+.chipVideo{display:inline-flex;align-items:center;gap:7px;margin-top:6px;padding:8px 14px;border-radius:12px;
+  background:rgba(255,255,255,.18);font-size:13.5px;font-weight:700;text-decoration:none !important;cursor:pointer}
+.filaMsj.otra .chipVideo{background:var(--fondo);color:var(--primario)}
+.filaMsj.mia .chipVideo{color:#fff}
+#escribiendo{font-size:13px;color:var(--texto-suave);padding:2px 18px;height:20px;flex-shrink:0;font-style:italic}
+
+#barra{
+  display:flex;align-items:flex-end;gap:8px;padding:10px;
+  background:var(--panel);border-top:1px solid var(--borde);flex-shrink:0;
+}
+.btnRedondo{width:44px;height:44px;border-radius:50%;border:none;font-size:22px;cursor:pointer;
+  background:var(--fondo);color:var(--primario);flex-shrink:0;display:flex;align-items:center;justify-content:center}
+#entrada{
+  flex:1;border:2px solid var(--borde);border-radius:22px;padding:11px 15px;font-size:16px;outline:none;
+  background:var(--fondo);color:var(--texto);resize:none;max-height:110px;line-height:1.35;
+}
+#entrada:focus{border-color:var(--primario)}
+#btnEnviar{background:linear-gradient(135deg,var(--primario),var(--primario-osc));color:#fff;
+  box-shadow:0 4px 12px rgba(124,58,237,.35)}
+#btnEnviar:active{transform:scale(.92)}
+
+/* Panel emojis / stickers */
+#panelExtra{display:none;flex-direction:column;background:var(--panel);border-top:1px solid var(--borde);flex-shrink:0}
+#panelExtra.abierto{display:flex}
+.pestanas{display:flex;border-bottom:1px solid var(--borde)}
+.pestanas button{flex:1;padding:10px;border:none;background:none;font-size:15px;font-weight:700;cursor:pointer;
+  color:var(--texto-suave);border-bottom:3px solid transparent}
+.pestanas button.activa{color:var(--primario);border-bottom-color:var(--primario)}
+.rejilla{display:grid;gap:4px;padding:10px;max-height:200px;overflow-y:auto}
+#rejillaEmojis{grid-template-columns:repeat(8,1fr)}
+#rejillaStickers{grid-template-columns:repeat(5,1fr);display:none}
+.rejilla button{border:none;background:transparent;padding:4px;cursor:pointer;border-radius:10px}
+#rejillaEmojis button{font-size:26px}
+#rejillaStickers button{font-size:44px}
+.rejilla button:active{background:var(--fondo)}
+
+/* Vista previa imagen/GIF (chat) */
+#previaImagen{display:none;padding:10px 14px;background:var(--panel);border-top:1px solid var(--borde);
+  align-items:center;gap:12px;flex-shrink:0}
+#previaImagen.abierto{display:flex}
+#previaImagen img{width:64px;height:64px;object-fit:cover;border-radius:12px;border:2px solid var(--primario-claro)}
+#previaImagen span{flex:1;font-size:13.5px;color:var(--texto-suave)}
+#previaImagen button{border:none;background:var(--fondo);color:var(--texto);width:34px;height:34px;border-radius:50%;
+  font-size:16px;cursor:pointer}
+
+/* ═══════ PUBLICACIONES ═══════ */
+#vistaFeed .contenido{flex:1;overflow-y:auto;padding:14px 12px 20px;display:flex;flex-direction:column;gap:14px}
+.compositor{background:var(--panel);border:1px solid var(--borde);border-radius:18px;padding:14px}
+.compositor .filaComp{display:flex;gap:10px;align-items:flex-start}
+.compositor textarea{
+  flex:1;border:none;background:none;color:var(--texto);font-size:15.5px;resize:none;outline:none;min-height:44px;
+}
+.compositor .accionesComp{display:flex;justify-content:space-between;align-items:center;margin-top:8px;
+  padding-top:10px;border-top:1px solid var(--borde)}
+.compositor .accionesComp .izq{display:flex;gap:6px}
+.btnComp{border:none;background:var(--fondo);color:var(--primario);width:40px;height:40px;border-radius:12px;
+  font-size:20px;cursor:pointer}
+#btnPublicar{border:none;background:linear-gradient(90deg,var(--primario-osc),var(--primario));color:#fff;
+  padding:10px 22px;border-radius:12px;font-size:15px;font-weight:700;cursor:pointer;
+  box-shadow:0 4px 12px rgba(124,58,237,.3)}
+#btnPublicar:active{transform:scale(.96)}
+#previaPost{display:none;margin-top:10px;position:relative}
+#previaPost.abierto{display:block}
+#previaPost img{max-width:100%;max-height:220px;border-radius:12px;border:2px solid var(--primario-claro)}
+#quitarPost{position:absolute;top:6px;left:6px;border:none;background:rgba(20,10,40,.7);color:#fff;
+  width:30px;height:30px;border-radius:50%;cursor:pointer}
+
+.post{background:var(--panel);border:1px solid var(--borde);border-radius:18px;padding:14px;animation:aparecer .2s ease}
+.post .cabecera{display:flex;gap:10px;align-items:center;margin-bottom:10px}
+.post .cabecera .quien{flex:1;min-width:0}
+.post .cabecera .quien b{font-size:15px;display:block}
+.post .cabecera .quien small{color:var(--texto-suave);font-size:12px}
+.post .btnBorrarPost{border:none;background:none;color:var(--texto-suave);font-size:17px;cursor:pointer;padding:6px}
+.post .cuerpoPost{font-size:15.5px;line-height:1.5;white-space:pre-wrap;word-wrap:break-word}
+.post .cuerpoPost a{color:var(--primario)}
+.post .fotoPost{max-width:100%;border-radius:14px;margin-top:10px;cursor:pointer;display:block}
+.post .accionesPost{display:flex;gap:8px;margin-top:12px;padding-top:10px;border-top:1px solid var(--borde)}
+.post .accionesPost button{
+  flex:1;border:none;background:var(--fondo);color:var(--texto-suave);padding:9px;border-radius:12px;
+  font-size:14px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;
+}
+.post .accionesPost button.activo{color:var(--primario);background:color-mix(in srgb, var(--primario) 14%, var(--fondo))}
+.comentarios{margin-top:10px;display:none;flex-direction:column;gap:8px}
+.comentarios.abierto{display:flex}
+.comentario{display:flex;gap:8px;align-items:flex-start}
+.comentario .burbujaCom{background:var(--fondo);border-radius:12px;padding:8px 12px;font-size:14px;flex:1;min-width:0}
+.comentario .burbujaCom b{font-size:13px;color:var(--primario);display:block}
+.filaComentar{display:flex;gap:8px;margin-top:4px}
+.filaComentar input{flex:1;border:2px solid var(--borde);border-radius:20px;padding:9px 14px;font-size:14px;
+  background:var(--fondo);color:var(--texto);outline:none}
+.filaComentar input:focus{border-color:var(--primario)}
+.filaComentar button{border:none;background:var(--primario);color:#fff;width:38px;height:38px;border-radius:50%;
+  font-size:16px;cursor:pointer;flex-shrink:0}
+.vacio{color:var(--texto-suave);text-align:center;padding:30px 20px;font-size:14.5px}
+
+/* ═══════ AMIGOS ═══════ */
+#vistaAmigos .contenido{flex:1;overflow-y:auto;padding:14px 12px 20px;display:flex;flex-direction:column;gap:16px}
+.seccion h4{font-size:14px;color:var(--texto-suave);text-transform:uppercase;letter-spacing:.6px;margin-bottom:8px;padding-left:4px}
+.buscador{display:flex;gap:8px}
+.buscador input{flex:1;border:2px solid var(--borde);border-radius:14px;padding:12px 15px;font-size:15px;
+  background:var(--panel);color:var(--texto);outline:none}
+.buscador input:focus{border-color:var(--primario)}
+.tarjetaPersona{background:var(--panel);border:1px solid var(--borde);border-radius:16px;padding:12px 14px;
+  display:flex;align-items:center;gap:11px;margin-bottom:8px}
+.tarjetaPersona .quien{flex:1;min-width:0}
+.tarjetaPersona .quien b{display:block;font-size:15px}
+.tarjetaPersona .quien small{color:var(--texto-suave);font-size:12.5px}
+.tarjetaPersona .puntoLinea{width:10px;height:10px;border-radius:50%;background:#22C55E;flex-shrink:0}
+.btnMini{border:none;border-radius:11px;padding:9px 14px;font-size:13.5px;font-weight:700;cursor:pointer;flex-shrink:0}
+.btnMini.primario{background:var(--primario);color:#fff}
+.btnMini.suave{background:var(--fondo);color:var(--texto-suave)}
+.btnMini.peligro{background:transparent;color:#E5484D;border:2px solid #E5484D}
+#avisoAmistad{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--primario);color:#fff;
+  padding:11px 20px;border-radius:22px;font-size:14px;font-weight:600;box-shadow:0 8px 24px rgba(90,30,180,.4);
+  display:none;z-index:70;white-space:nowrap}
+
+/* ═══════ PERFIL ═══════ */
+#vistaPerfil .contenido{flex:1;overflow-y:auto;padding:24px 16px;display:flex;flex-direction:column;align-items:center;gap:6px}
+#vistaPerfil h3{font-size:22px;margin-top:12px}
+#vistaPerfil .arroba{color:var(--texto-suave);font-size:14px}
+#btnCambiarFoto{margin-top:14px;border:2px solid var(--primario);background:transparent;color:var(--primario);
+  padding:11px 22px;border-radius:14px;font-size:15px;font-weight:700;cursor:pointer}
+#btnCambiarFoto:active{background:var(--primario);color:#fff}
+.tarjetaOpciones{width:100%;max-width:440px;background:var(--panel);border:1px solid var(--borde);
+  border-radius:18px;margin-top:22px;overflow:hidden}
+.filaAjuste{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;
+  border-bottom:1px solid var(--borde);gap:12px}
+.filaAjuste:last-child{border-bottom:none}
+.filaAjuste .txt{flex:1}
+.filaAjuste .titulo{font-size:15.5px;font-weight:600}
+.filaAjuste small{display:block;color:var(--texto-suave);font-size:12.5px;margin-top:2px}
+.interruptor{position:relative;width:52px;height:30px;display:inline-block;flex-shrink:0;cursor:pointer}
+.interruptor input{opacity:0;width:0;height:0;position:absolute}
+.pista{position:absolute;inset:0;background:var(--borde);border-radius:30px;transition:.25s}
+.pista::before{content:"";position:absolute;width:24px;height:24px;border-radius:50%;background:#fff;top:3px;left:3px;
+  transition:.25s;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+.interruptor input:checked + .pista{background:var(--primario)}
+.interruptor input:checked + .pista::before{transform:translateX(22px)}
+.muestras{display:flex;gap:10px}
+.muestra{width:36px;height:36px;border-radius:50%;border:3px solid transparent;cursor:pointer;
+  box-shadow:0 3px 8px rgba(0,0,0,.2)}
+.muestra.activa{border-color:var(--texto)}
+#selFuente{padding:9px 12px;border:2px solid var(--borde);border-radius:10px;background:var(--fondo);
+  color:var(--texto);font-size:14.5px;outline:none}
+.btnPeligro{border:2px solid #E5484D;background:transparent;color:#E5484D;padding:9px 14px;border-radius:12px;
+  font-size:14px;font-weight:700;cursor:pointer;flex-shrink:0}
+.btnPeligro:active{background:#E5484D;color:#fff}
+
+/* ═══════ Visor y menú ═══════ */
+#visor{position:fixed;inset:0;z-index:60;background:rgba(10,5,25,.92);display:none;
+  align-items:center;justify-content:center;padding:20px}
+#visor.abierto{display:flex}
+#visor img{max-width:100%;max-height:100%;border-radius:14px}
+#menuMsj{position:fixed;z-index:55;display:none;background:var(--panel);border:1px solid var(--borde);
+  border-radius:14px;box-shadow:0 10px 30px rgba(20,5,50,.35);overflow:hidden}
+#menuMsj.abierto{display:block}
+#menuMsj button{display:block;width:100%;padding:12px 20px;border:none;background:none;font-size:15px;
+  cursor:pointer;color:#E5484D;font-weight:600}
+#menuMsj button:active{background:var(--fondo)}
+
+/* Logo con el ícono oficial */
+.logoGrande img,.logoMini img{width:100%;height:100%;object-fit:cover;border-radius:inherit;display:block}
+.logoGrande,.logoMini{background:none;box-shadow:0 10px 24px rgba(124,58,237,.4);overflow:hidden}
+.logoMini{box-shadow:none}
+
+/* v4: recuperación de contraseña y personas en Tribu */
+.tarjetaAcceso select{
+  width:100%;padding:13px 15px;border:2px solid var(--borde);border-radius:13px;font-size:15px;
+  background:var(--fondo);color:var(--texto);outline:none;
+}
+.tarjetaAcceso select:focus{border-color:var(--primario)}
+.enlaceAcceso{display:block;width:100%;margin-top:14px;border:none;background:none;color:var(--primario);
+  font-size:14px;font-weight:700;cursor:pointer;text-decoration:underline}
+.pregRec{background:var(--fondo);border:2px dashed var(--primario-claro);border-radius:13px;
+  padding:12px 15px;font-size:15px;font-weight:600;color:var(--primario)}
+.contadorPersonas{background:var(--primario);color:#fff;border-radius:12px;padding:2px 10px;
+  font-size:12px;margin-left:6px;letter-spacing:0}
+
+/* ═══════ v5: Llamadas WebRTC (P2P) ═══════ */
+#pantallaLlamada{
+  position:fixed;inset:0;z-index:80;display:none;flex-direction:column;
+  background:linear-gradient(165deg,#1A0442,#3B0B8E 55%,#6D28D9);
+  padding:calc(env(safe-area-inset-top) + 20px) 20px calc(env(safe-area-inset-bottom) + 28px);
+}
+#pantallaLlamada.abierta{display:flex}
+#videoRemoto{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#12042E;
+  display:none;
+}
+#videoRemoto.visible{display:block}
+#videoLocal{
+  position:absolute;top:calc(env(safe-area-inset-top) + 16px);right:16px;
+  width:112px;height:150px;object-fit:cover;border-radius:16px;z-index:2;
+  border:2px solid rgba(255,255,255,.35);box-shadow:0 8px 24px rgba(10,2,40,.5);
+  background:#12042E;display:none;
+}
+#videoLocal.visible{display:block}
+.infoLlamada{
+  position:relative;z-index:1;flex:1;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:10px;color:#fff;text-align:center;
+}
+.infoLlamada.oculta{opacity:0;pointer-events:none}
+.infoLlamada h3{font-size:26px;font-weight:700}
+#estadoLlamada{font-size:15px;opacity:.85}
+#avatarLlamada{border-color:rgba(255,255,255,.45)}
+.controlesLlamada{
+  position:relative;z-index:3;display:flex;justify-content:center;gap:22px;
+}
+.controlesLlamada.entrante{display:none}
+.controlesLlamada.entrante.visible{display:flex}
+.btnLlamada{
+  width:66px;height:66px;border-radius:50%;border:none;font-size:27px;cursor:pointer;
+  background:rgba(255,255,255,.22);color:#fff;backdrop-filter:blur(6px);
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 8px 22px rgba(10,2,40,.45);transition:transform .15s;
+}
+.btnLlamada:active{transform:scale(.9)}
+.btnLlamada.apagado{background:rgba(255,255,255,.9);color:var(--primario-osc)}
+.btnLlamada.colgar,.btnLlamada.rechazar{background:#E5484D}
+.btnLlamada.contestar{background:#22C55E;animation:latir 1.3s ease-in-out infinite}
+@keyframes latir{0%,100%{transform:scale(1)}50%{transform:scale(1.09)}}
+@media (prefers-reduced-motion:reduce){.btnLlamada.contestar{animation:none}}
+/* Botones de llamada en la tarjeta de amigo */
+.btnLlamar{
+  border:none;background:var(--fondo);color:var(--primario);width:38px;height:38px;
+  border-radius:50%;font-size:17px;cursor:pointer;flex-shrink:0;
+}
+.btnLlamar:active{background:var(--primario);color:#fff}
+
+/* ═══════════════════════════════════════════════════════════
+   ADAPTACIÓN A TODAS LAS PANTALLAS (responsive)
+   Se ordena de pantallas grandes a chicas. Las reglas de
+   abajo pisan a las de arriba cuando aplica el tamaño.
+   ═══════════════════════════════════════════════════════════ */
+
+/* ---------- Base fluida: todo escala con el ancho ---------- */
+.vista .contenido{
+  width:100%;
+  max-width:720px;      /* en tablet/PC no se estira de más */
+  margin:0 auto;
+}
+#zonaMensajes, #barra, #escribiendo, #panelExtra, #previaImagen{
+  width:100%;max-width:720px;margin-left:auto;margin-right:auto;
+}
+/* Espacio extra abajo para que la última fila nunca quede
+   escondida detrás de la barra de navegación */
+#vistaPerfil .contenido,
+#vistaAmigos .contenido,
+#vistaFeed .contenido{
+  padding-bottom:calc(env(safe-area-inset-bottom) + 32px);
+}
+.tarjetaOpciones{margin-bottom:12px}
+/* Todo lo que pueda desbordar, que se acomode */
+.filaAjuste{flex-wrap:wrap}
+.tarjetaPersona{flex-wrap:wrap}
+.tarjetaPersona .quien{min-width:120px}
+.muestras{flex-wrap:wrap;justify-content:flex-end}
+
+/* ---------- Pantallas medianas y chicas (celulares) ---------- */
+@media (max-width:420px){
+  header{padding-left:12px;padding-right:12px;gap:9px}
+  .logoMini{width:36px;height:36px;font-size:18px;border-radius:11px}
+  .infoHeader h2{font-size:17px}
+  .infoHeader small{font-size:11px}
+  #btnAjustes{width:36px;height:36px;font-size:17px}
+  .msj{font-size:15px}
+  .filaMsj{max-width:88%}
+  nav button{font-size:10px}
+  nav button .icono{font-size:20px}
+  .btnRedondo{width:41px;height:41px;font-size:20px}
+  #entrada{font-size:16px;padding:10px 13px}   /* 16px evita el zoom automático */
+  .vista .contenido{padding-left:10px;padding-right:10px}
+  .filaAjuste{padding:12px 13px}
+  .filaAjuste .titulo{font-size:14.5px}
+  .filaAjuste small{font-size:11.5px}
+  .tarjetaPersona{padding:11px}
+  .btnMini{padding:8px 11px;font-size:12.5px}
+  #rejillaEmojis{grid-template-columns:repeat(7,1fr)}
+  #rejillaStickers{grid-template-columns:repeat(4,1fr)}
+}
+
+/* ---------- Celulares angostos (Galaxy A, iPhone SE…) ---------- */
+@media (max-width:360px){
+  .infoHeader h2{font-size:16px}
+  nav button{font-size:9.5px;padding:8px 2px 7px}
+  nav button .icono{font-size:19px}
+  .msj{font-size:14.5px;padding:8px 11px}
+  .filaMsj{max-width:92%}
+  .btnRedondo{width:38px;height:38px;font-size:18px}
+  #barra{gap:6px;padding:8px}
+  .avatar{width:32px;height:32px;font-size:13px}
+  .avatar.grande{width:82px;height:82px;font-size:32px}
+  .tarjetaAcceso{padding:26px 20px}
+  .tarjetaAcceso h1{font-size:29px}
+  .btnLlamada{width:58px;height:58px;font-size:24px}
+  .controlesLlamada{gap:16px}
+  #rejillaEmojis{grid-template-columns:repeat(6,1fr)}
+}
+
+/* ---------- Pantallas bajitas (poco alto disponible) ---------- */
+@media (max-height:680px){
+  .logoGrande{width:64px;height:64px;font-size:32px;margin-bottom:10px}
+  .tarjetaAcceso{padding:22px 20px}
+  .tarjetaAcceso h1{font-size:27px}
+  .tarjetaAcceso .lema{margin:3px 0 13px}
+  .campo{margin-bottom:9px}
+  .campo input,.tarjetaAcceso select{padding:11px 14px}
+  #btnAcceso{padding:13px}
+  #vistaPerfil .contenido{padding-top:16px}
+  .avatar.grande{width:78px;height:78px;font-size:30px}
+  #btnCambiarFoto{margin-top:10px;padding:9px 18px}
+  .tarjetaOpciones{margin-top:16px}
+  #rejillaEmojis,#rejillaStickers{max-height:150px}
+}
+
+/* ---------- Celular acostado (horizontal) ---------- */
+@media (orientation:landscape) and (max-height:520px){
+  header{padding-top:calc(env(safe-area-inset-top) + 6px);padding-bottom:6px}
+  .logoMini{width:32px;height:32px;font-size:16px}
+  .infoHeader h2{font-size:15px}
+  .infoHeader small{font-size:10.5px}
+  nav button{padding:5px 2px;font-size:9.5px}
+  nav button .icono{font-size:17px}
+  #pantallaAcceso{align-items:flex-start;padding:14px}
+  .tarjetaAcceso{padding:18px 20px;max-width:420px}
+  .logoGrande{width:52px;height:52px;font-size:26px;margin-bottom:6px}
+  .tarjetaAcceso h1{font-size:23px}
+  .tarjetaAcceso .lema{margin:2px 0 10px;font-size:12.5px}
+  #vistaPerfil .contenido{padding-top:12px}
+  .avatar.grande{width:66px;height:66px;font-size:26px}
+  #rejillaEmojis,#rejillaStickers{max-height:120px}
+  /* En horizontal, la videollamada aprovecha el ancho */
+  #videoLocal{width:96px;height:72px}
+}
+
+/* ---------- Tablets y computadora ---------- */
+@media (min-width:721px){
+  .tarjetaAcceso{max-width:420px}
+  .filaMsj{max-width:70%}
+  nav button{font-size:12.5px}
+  nav button .icono{font-size:23px}
+  #videoLocal{width:180px;height:135px}
+}
+
+/* ---------- Pantalla muy alta: centrar la app ---------- */
+@media (min-width:900px) and (min-height:700px){
+  body{max-width:520px;margin:0 auto;box-shadow:0 0 60px rgba(60,20,130,.18)}
+}
+
+/* v12: etiqueta de versión y ajustes finos de pantalla */
+.versionApp{
+  margin:18px 0 4px;font-size:12px;color:var(--texto-suave);opacity:.75;letter-spacing:.3px;
+}
+/* El teclado no debe tapar lo que se escribe */
+#vistaChat{min-height:0}
+#zonaMensajes{overscroll-behavior:contain}
+/* Nada se sale de la pantalla por textos largos */
+.infoHeader h2,.infoHeader small,.tarjetaPersona .quien b,.tarjetaPersona .quien small,
+#perfilNombre,#perfilUsuario{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.post .cuerpoPost,.msj{overflow-wrap:anywhere}
+
+/* ═══════ v13: perfil de otra persona y chats privados ═══════ */
+/* Cabecera de las subvistas (con flecha para regresar) */
+.subCabecera{
+  display:flex;align-items:center;gap:10px;padding:11px 14px;flex-shrink:0;
+  background:var(--panel);border-bottom:1px solid var(--borde);font-weight:700;font-size:16px;
+}
+.subCabecera span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.btnAtras{
+  border:none;background:var(--fondo);color:var(--primario);width:38px;height:38px;
+  border-radius:50%;font-size:20px;cursor:pointer;flex-shrink:0;
+}
+.btnAtras:active{background:var(--primario);color:#fff}
+
+/* --- Perfil de otra persona --- */
+#vistaPersona .contenido{
+  flex:1;overflow-y:auto;padding:24px 14px;display:flex;flex-direction:column;align-items:center;gap:6px;
+}
+#vistaPersona h3{font-size:22px;margin-top:12px}
+#vistaPersona .arroba{color:var(--texto-suave);font-size:14px}
+.accionesPersona{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap;justify-content:center}
+.accionesPersona button{
+  border:none;border-radius:13px;padding:11px 18px;font-size:14.5px;font-weight:700;cursor:pointer;
+  background:var(--fondo);color:var(--primario);
+}
+.accionesPersona button.principal{
+  background:linear-gradient(90deg,var(--primario-osc),var(--primario));color:#fff;
+  box-shadow:0 4px 12px rgba(124,58,237,.3);
+}
+.accionesPersona button:active{transform:scale(.96)}
+.pestanasPersona{
+  display:flex;gap:6px;margin-top:24px;width:100%;max-width:520px;
+  background:var(--fondo);border-radius:14px;padding:4px;
+}
+.pestanasPersona button{
+  flex:1;padding:10px;border:none;background:none;border-radius:11px;font-size:14px;
+  font-weight:700;color:var(--texto-suave);cursor:pointer;
+}
+.pestanasPersona button.activa{background:var(--primario);color:#fff}
+.bloquePersona{width:100%;max-width:520px;margin-top:14px;display:flex;flex-direction:column;gap:14px}
+.galeria{display:grid !important;grid-template-columns:repeat(3,1fr);gap:6px}
+.galeria img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;cursor:pointer;display:block}
+
+/* --- Chat privado --- */
+#zonaPrivado{
+  flex:1;overflow-y:auto;overscroll-behavior:contain;padding:14px 12px 8px;
+  display:flex;flex-direction:column;gap:6px;
+  background-image:radial-gradient(circle at 1px 1px, color-mix(in srgb, var(--primario) 18%, transparent) 1.5px, transparent 0);
+  background-size:26px 26px;
+}
+#barraPriv{
+  display:flex;align-items:flex-end;gap:8px;padding:10px;
+  background:var(--panel);border-top:1px solid var(--borde);flex-shrink:0;
+}
+#entradaPriv{
+  flex:1;border:2px solid var(--borde);border-radius:22px;padding:11px 15px;font-size:16px;outline:none;
+  background:var(--fondo);color:var(--texto);resize:none;max-height:110px;line-height:1.35;
+}
+#entradaPriv:focus{border-color:var(--primario)}
+#btnEnviarPriv{background:linear-gradient(135deg,var(--primario),var(--primario-osc));color:#fff;
+  box-shadow:0 4px 12px rgba(124,58,237,.35)}
+#previaImagenPriv{
+  display:none;padding:10px 14px;background:var(--panel);border-top:1px solid var(--borde);
+  align-items:center;gap:12px;flex-shrink:0;
+}
+#previaImagenPriv.abierto{display:flex}
+#previaImagenPriv img{width:60px;height:60px;object-fit:cover;border-radius:12px;border:2px solid var(--primario-claro)}
+#previaImagenPriv span{flex:1;font-size:13.5px;color:var(--texto-suave)}
+#previaImagenPriv button{border:none;background:var(--fondo);color:var(--texto);width:34px;height:34px;
+  border-radius:50%;font-size:16px;cursor:pointer}
+#zonaPrivado, #barraPriv, #previaImagenPriv{width:100%;max-width:720px;margin-left:auto;margin-right:auto}
+
+/* Botones del propio perfil, uno junto al otro */
+.botonesPerfil{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap;justify-content:center}
+.botonesPerfil button{
+  border:2px solid var(--primario);background:transparent;color:var(--primario);
+  padding:10px 18px;border-radius:14px;font-size:14.5px;font-weight:700;cursor:pointer;
+}
+.botonesPerfil button:active{background:var(--primario);color:#fff}
+/* Nombre y avatar clicables */
+.clicable{cursor:pointer}
+
+/* ═══════ v14: animación de entrada ═══════ */
+#splash{
+  position:fixed;inset:0;z-index:200;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:16px;
+  background:linear-gradient(160deg,#1A0442,#3B0B8E 45%,#6D28D9 75%,#A78BFA);
+  transition:opacity .55s ease, visibility .55s;
+}
+#splash.oculto{opacity:0;visibility:hidden}
+.splashLogo{
+  width:120px;height:120px;border-radius:34px;position:relative;z-index:2;
+  box-shadow:0 18px 44px rgba(10,2,40,.55);
+  animation:entraLogo .85s cubic-bezier(.2,.9,.3,1.3) both;
+}
+@keyframes entraLogo{
+  0%{opacity:0;transform:scale(.4) translateY(26px)}
+  60%{opacity:1}
+  100%{opacity:1;transform:scale(1) translateY(0)}
+}
+.splashAnillo{
+  position:absolute;width:120px;height:120px;border-radius:50%;
+  border:3px solid rgba(255,255,255,.5);margin-bottom:74px;
+  animation:ondaAnillo 1.8s ease-out infinite;
+}
+@keyframes ondaAnillo{
+  0%{transform:scale(1);opacity:.75}
+  100%{transform:scale(2.4);opacity:0}
+}
+.splashNombre{
+  color:#fff;font-size:34px;font-weight:800;letter-spacing:1.5px;
+  text-shadow:0 4px 18px rgba(10,2,40,.5);
+  animation:entraNombre .7s .35s ease both;
+}
+@keyframes entraNombre{
+  from{opacity:0;transform:translateY(14px)}
+  to{opacity:1;transform:none}
+}
+.splashPuntos{display:flex;gap:8px;animation:entraNombre .7s .55s ease both}
+.splashPuntos i{
+  width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.9);
+  animation:latePunto 1.1s ease-in-out infinite;
+}
+.splashPuntos i:nth-child(2){animation-delay:.18s}
+.splashPuntos i:nth-child(3){animation-delay:.36s}
+@keyframes latePunto{
+  0%,100%{transform:translateY(0);opacity:.55}
+  50%{transform:translateY(-8px);opacity:1}
+}
+/* Entrada suave de las secciones al cambiar de pestaña */
+.vista.activa{animation:entraVista .28s ease both}
+@keyframes entraVista{
+  from{opacity:0;transform:translateY(8px)}
+  to{opacity:1;transform:none}
+}
+@media (prefers-reduced-motion:reduce){
+  .splashLogo,.splashNombre,.splashPuntos,.splashAnillo,.vista.activa{animation:none}
+}
+
+/* ═══════ v14: panel de emojis reutilizable (chat privado) ═══════ */
+.panelEmojis{display:none;flex-direction:column;background:var(--panel);
+  border-top:1px solid var(--borde);flex-shrink:0}
+.panelEmojis.abierto{display:flex}
+.rejEmojis{grid-template-columns:repeat(8,1fr)}
+.rejStickers{grid-template-columns:repeat(5,1fr)}
+.rejEmojis button{font-size:26px}
+.rejStickers button{font-size:44px}
+#panelExtraPriv{width:100%;max-width:720px;margin-left:auto;margin-right:auto}
+@media (max-width:420px){
+  .rejEmojis{grid-template-columns:repeat(7,1fr)}
+  .rejStickers{grid-template-columns:repeat(4,1fr)}
+}
+@media (max-width:360px){ .rejEmojis{grid-template-columns:repeat(6,1fr)} }
+/* Que quepan más colores de tema */
+.muestras{max-width:190px}
+
+/* La fila de colores, en cuadrícula para que quepan todos */
+.filaColores{flex-direction:column;align-items:stretch;gap:12px}
+.filaColores .muestras{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(42px,1fr));
+  gap:10px;justify-items:center;
+}
+
+/* Panel de emojis/stickers del chat privado */
+#panelExtraPriv{display:none;flex-direction:column;background:var(--panel);
+  border-top:1px solid var(--borde);flex-shrink:0;
+  width:100%;max-width:720px;margin-left:auto;margin-right:auto}
+#panelExtraPriv.abierto{display:flex}
+#rejillaEmojisPriv{grid-template-columns:repeat(8,1fr)}
+#rejillaStickersPriv{grid-template-columns:repeat(5,1fr);display:none}
+#rejillaEmojisPriv button{font-size:26px}
+#rejillaStickersPriv button{font-size:44px}
+@media (max-width:420px){
+  #rejillaEmojisPriv{grid-template-columns:repeat(7,1fr)}
+  #rejillaStickersPriv{grid-template-columns:repeat(4,1fr)}
+}
+@media (max-width:360px){
+  #rejillaEmojisPriv{grid-template-columns:repeat(6,1fr)}
+}
+
+/* Lema de la animación de entrada */
+.splashLema{
+  color:rgba(255,255,255,.82);font-size:14.5px;letter-spacing:.7px;margin-top:2px;
+  animation:entraNombre .7s .45s ease both;
+}
+@media (prefers-reduced-motion:reduce){ .splashLema{animation:none} }
